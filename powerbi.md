@@ -6,7 +6,7 @@ Create a blank query named delivery in Power BI Desktop. Paste the following int
 let
     Source = Csv.Document(Web.Contents("https://karishmagurnanii.github.io/computational-physics/delivery.csv"),[Delimiter=",", Encoding=65001]),
     Headers = Table.PromoteHeaders(Source),
-    Types = Table.TransformColumnTypes(Headers,{{"month", type text},{"state",type text},{"late", type logical},{"n", Int64.Type},{"rated",Int64.Type},{"poor",Int64.Type}}),
+    Types = Table.TransformColumnTypes(Headers,{ {"month", type text},{"state",type text},{"late", type logical},{"n", Int64.Type},{"rated",Int64.Type},{"poor",Int64.Type} }),
     Calendar = Table.AddColumn(Types,"MonthStart",each Date.FromText([month] & "-01",[Format="yyyy-MM-dd"]),type date)
 in
     Calendar
